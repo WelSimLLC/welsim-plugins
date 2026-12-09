@@ -6,7 +6,7 @@ Write your own WELSIM features — a menu command, a dock panel, a custom simula
 
 ## Your first plugin in 5 minutes
 
-1. Open the plugins folder: **Help → Plugin Folder** (or `%APPDATA%\WELSIM\plugins\`).
+1. Open the plugins folder: **Help → Plugin Folder** — Windows: `%APPDATA%\WELSIM\plugins\`, Linux: `~/.config/WELSIM/plugins/`.
 2. Create `hello.py` inside it:
 
    ```python
@@ -58,7 +58,7 @@ registry/index.json    community plugin index — add yours by pull request
 
 | What | Where |
 |---|---|
-| Your plugins | `%APPDATA%\WELSIM\plugins\` — one `.py` file or one folder each. One folder across WELSIM versions: install once, it works after every upgrade (and Safe Mode + Plugin Issues protect you from a bad one) |
+| Your plugins | Windows `%APPDATA%\WELSIM\plugins\`, Linux `~/.config/WELSIM/plugins/` — one `.py` file or one folder each. One folder across WELSIM versions: install once, it works after every upgrade (and Safe Mode + Plugin Issues protect you from a bad one) |
 | Built-in (first-party) | `<install>\plugins\` — shipped with WELSIM, read-only (e.g. the openEMS adapter). A same-id plugin in *your* folder overrides it |
 | Plugin data | `welsim.plugin_dir()` — private writable folder per plugin |
 | Broken plugin? | **Help → Safe Mode** starts WELSIM with all plugins off; **Help → Plugin Issues** shows every error with file, line, and a suggested fix |

@@ -6,7 +6,7 @@
 
 ## 1. What a plugin is
 
-A plugin is **a `.py` file or a folder placed in a plugins folder**. There are two roots: `%APPDATA%\WELSIM\plugins\` (yours, writable — where every plugin you install goes) and `<install>\plugins\` (shipped with WELSIM, read-only — first-party adapters such as openEMS). A plugin with the same id in your folder **overrides** the built-in one, so forking a first-party adapter locally is supported. One plugins folder serves every WELSIM version — install once, upgrade freely (Help → Plugin Folder opens it). That's the entire installation mechanism — there is no build, no registration command, no admin rights, no restart required in `plugin dev` mode.
+A plugin is **a `.py` file or a folder placed in a plugins folder**. There are two roots, same design on Windows and Linux: **your plugins folder** (writable — where every plugin you install goes; Windows `%APPDATA%\WELSIM\plugins\`, Linux `~/.config/WELSIM/plugins/`) and `<install>/plugins/` (shipped with WELSIM, read-only — first-party adapters such as openEMS; on Linux that directory also holds Qt's own platform plugins, and any folder without a manifest is simply not a plugin). A plugin with the same id in your folder **overrides** the built-in one, so forking a first-party adapter locally is supported. One plugins folder serves every WELSIM version — install once, upgrade freely (Help → Plugin Folder opens the right one on your platform). That's the entire installation mechanism — there is no build, no registration command, no admin rights, no restart required in `plugin dev` mode.
 
 | Tier | Contents | Can do |
 |---|---|---|

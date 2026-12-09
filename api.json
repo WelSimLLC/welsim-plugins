@@ -169,8 +169,8 @@
   },
 
   "plugin_roots": {
-    "builtin": "<install>/plugins/ — read-only, shipped with WELSIM; first-party adapters (openEMS after P2 dogfood)",
-    "user": "%APPDATA%/WELSIM/plugins/ — writable; user/community installs; shared across WELSIM versions",
+    "builtin": "<install>/plugins/ — read-only, shipped with WELSIM; first-party adapters (openEMS after P2 dogfood); scanner ignores manifest-less dirs (Linux install keeps Qt platform plugins under the same path)",
+    "user": "Windows %APPDATA%/WELSIM/plugins/ | Linux ~/.config/WELSIM/plugins/ (QStandardPaths GenericConfigLocation + WELSIM) — writable; user/community installs; shared across WELSIM versions",
     "scan_order": "both roots scanned at startup; a user plugin with the same id OVERRIDES the built-in (fork-first-party locally is supported)"
   },
   "manifest": {
