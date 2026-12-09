@@ -168,6 +168,11 @@
     "caution": "one RPC pipe per machine rule still applies to the interactive session; sweeps do not open extra pipes there"
   },
 
+  "plugin_roots": {
+    "builtin": "<install>/plugins/ — read-only, shipped with WELSIM; first-party adapters (openEMS after P2 dogfood)",
+    "user": "%APPDATA%/WELSIM/<version>/plugins/ — writable; user/community installs",
+    "scan_order": "both roots scanned at startup; a user plugin with the same id OVERRIDES the built-in (fork-first-party locally is supported)"
+  },
   "manifest": {
     "file": "plugin.xml OR plugin.json in the plugin folder (loader sniffs; identical schema; decorator<->element bijection)",
     "root": {"<welsim_plugin>": {"id": "unique, lowercase", "name": "display", "version": "x.y.z", "api_min": "int (default 1)", "author": "str", "description": "str"}},
