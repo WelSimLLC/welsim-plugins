@@ -4,7 +4,7 @@ Goal: by the end you have a menu command, an automatic CSV export on every solve
 
 ## 0 · Find your plugin folder
 
-**Help → Plugin Folder** opens `%APPDATA%\WELSIM\<version>\plugins\` in Explorer. Everything below happens in there. (Prefer the CLI? Same folder: `cd %APPDATA%\WELSIM\plugins`.)
+**Help → Plugin Folder** opens `%APPDATA%\WELSIM\plugins\` in Explorer. Everything below happens in there. (Prefer the CLI? Same folder: `cd %APPDATA%\WELSIM\plugins`.)
 
 ## 1 · One file, one command
 
@@ -40,7 +40,7 @@ Solve any project. Every `solved` fires your function with a `ctx` whose `.proje
 ## 3 · Validate before you call it done
 
 ```
-welsim plugin validate "%APPDATA%\WELSIM\<version>\plugins\auto_csv.py"
+welsim plugin validate "%APPDATA%\WELSIM\plugins\auto_csv.py"
 ```
 
 Checks names against `api.json`, parses your file, checks event topics — offline, in a blink. Exit 0 means humans *and* AI reviewers can trust it. (Agents: the same command is your compiler — see [../AGENTS.md](../AGENTS.md).)
@@ -48,7 +48,7 @@ Checks names against `api.json`, parses your file, checks event topics — offli
 ## 4 · Develop at full speed
 
 ```
-welsim plugin dev "%APPDATA%\WELSIM\<version>\plugins\mytool.py"
+welsim plugin dev "%APPDATA%\WELSIM\plugins\mytool.py"
 ```
 
 File-watch hot reload: edit → save → click the menu again. No restart, no build (there was never one).

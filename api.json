@@ -170,7 +170,7 @@
 
   "plugin_roots": {
     "builtin": "<install>/plugins/ — read-only, shipped with WELSIM; first-party adapters (openEMS after P2 dogfood)",
-    "user": "%APPDATA%/WELSIM/<version>/plugins/ — writable; user/community installs",
+    "user": "%APPDATA%/WELSIM/plugins/ — writable; user/community installs; shared across WELSIM versions",
     "scan_order": "both roots scanned at startup; a user plugin with the same id OVERRIDES the built-in (fork-first-party locally is supported)"
   },
   "manifest": {
