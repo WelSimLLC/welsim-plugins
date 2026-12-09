@@ -24,7 +24,7 @@ ground truth for every name.
 
 1. `welsim plugin validate <your-plugin>` → must exit 0. Fix every W-code
    (`api.json → errors`); `did_you_mean` is in the envelope, use it.
-2. Install: copy the file/folder into `%APPDATA%\WELSIM\plugins\`.
+2. Install: copy the file/folder into `%APPDATA%\WELSIM\<version>\plugins\`.
 3. Live-test over MCP (WELSIM must be running):
    - `command_list {filter:"<your command text>"}` → your action must appear with
      `module=<plugin id>` — that it's there proves the load succeeded.

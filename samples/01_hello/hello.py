@@ -1,6 +1,6 @@
 r"""Hello WELSIM — the smallest possible plugin.
 
-Install: copy this file into %APPDATA%\WELSIM\plugins\ and restart WELSIM
+Install: copy this file into %APPDATA%\WELSIM\<version>\plugins\ and restart WELSIM
 (or `welsim plugin dev hello.py` for hot reload).
 Result: Tools > My First Command.
 """

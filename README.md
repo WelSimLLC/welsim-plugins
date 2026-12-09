@@ -6,7 +6,7 @@ Write your own WELSIM features — a menu command, a dock panel, a custom simula
 
 ## Your first plugin in 5 minutes
 
-1. Open the plugins folder: **Help → Plugin Folder** (or `%APPDATA%\WELSIM\plugins\`).
+1. Open the plugins folder: **Help → Plugin Folder** (or `%APPDATA%\WELSIM\<version>\plugins\`).
 2. Create `hello.py` inside it:
 
    ```python
@@ -23,7 +23,7 @@ Write your own WELSIM features — a menu command, a dock panel, a custom simula
 4. Check any plugin before shipping:
 
    ```
-   welsim plugin validate "%APPDATA%\WELSIM\plugins\hello.py"
+   welsim plugin validate "%APPDATA%\WELSIM\<version>\plugins\hello.py"
    ```
 
 ## Choose your tier
@@ -58,7 +58,7 @@ registry/index.json    community plugin index — add yours by pull request
 
 | What | Where |
 |---|---|
-| Your plugins | `%APPDATA%\WELSIM\plugins\` — one `.py` file or one folder each |
+| Your plugins | `%APPDATA%\WELSIM\<version>\plugins\` — one `.py` file or one folder each. `<version>` is the running WELSIM version (e.g. `v34`): each version keeps its own plugins, so an outdated or broken addon can never follow you into a new version — after an upgrade, copy the folders over (or reinstall from the registry) |
 | Plugin data | `welsim.plugin_dir()` — private writable folder per plugin |
 | Broken plugin? | **Help → Safe Mode** starts WELSIM with all plugins off; **Help → Plugin Issues** shows every error with file, line, and a suggested fix |
 

@@ -1,3 +1,3 @@
 # 02 · Auto CSV on solve
 **Event.** Every finished solve writes `Maximum Displacement` next to the project file.
-Install: copy this folder into `%APPDATA%\WELSIM\plugins\`.
+Install: copy this folder into `%APPDATA%\WELSIM\<version>\plugins\`.
