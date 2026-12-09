@@ -1,0 +1,17 @@
+{
+  "$comment": "Community plugin index. Add an entry by pull request: one JSON object in plugins[], folder must contain a valid manifest, manifest id == entry id. `welsim plugin install <id>` reads this file. WELSIM core shows it under Help > Plugin Manager.",
+  "updated": "2026-12-09",
+  "plugins": [
+    {
+      "id": "example-hello",
+      "name": "Hello (registry format example)",
+      "version": "1.0.0",
+      "summary": "Smallest possible plugin: one menu command.",
+      "author": "WELSIM",
+      "homepage": "https://github.com/welsim/welsim-plugins/tree/main/samples/01_hello",
+      "download": "https://github.com/welsim/welsim-plugins/raw/main/samples/01_hello/hello.py",
+      "tags": ["example"],
+      "welsim_min": "34.0"
+    }
+  ]
+}

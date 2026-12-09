@@ -1,0 +1,118 @@
+{
+  "$comment": "Machine-readable sample index for docs sites and AI agents.",
+  "samples": [
+    {
+      "id": "hello",
+      "folder": "samples/01_hello",
+      "title": "Hello",
+      "tier": "tier1",
+      "tags": [
+        "getting-started",
+        "menu"
+      ],
+      "summary": "Smallest plugin: one menu command"
+    },
+    {
+      "id": "auto_csv",
+      "folder": "samples/02_auto_csv",
+      "title": "Auto CSV",
+      "tier": "tier1",
+      "tags": [
+        "events",
+        "results"
+      ],
+      "summary": "CSV export on every solve"
+    },
+    {
+      "id": "batch_export",
+      "folder": "samples/03_batch_export",
+      "title": "Batch Export",
+      "tier": "tier1",
+      "tags": [
+        "panel",
+        "plots"
+      ],
+      "summary": "Panel: folder+format picker, export all plots"
+    },
+    {
+      "id": "custom_object",
+      "folder": "samples/04_custom_object",
+      "title": "Custom Object",
+      "tier": "tier1",
+      "tags": [
+        "object-type",
+        "properties"
+      ],
+      "summary": "Coating object: typed props, generated result"
+    },
+    {
+      "id": "declarative_menu",
+      "folder": "samples/05_declarative_menu",
+      "title": "Declarative",
+      "tier": "tier0",
+      "tags": [
+        "manifest",
+        "xml",
+        "json",
+        "solver-adapter"
+      ],
+      "summary": "Menus/panel/object with zero code"
+    },
+    {
+      "id": "scripted_solver",
+      "folder": "samples/06_scripted_solver",
+      "title": "Scripted Solver",
+      "tier": "tier1",
+      "tags": [
+        "solver",
+        "external"
+      ],
+      "summary": "Run in-house exe, show its field in WELSIM"
+    },
+    {
+      "id": "cosim_thermo_struct",
+      "folder": "samples/07_cosim_thermo_struct",
+      "title": "Co-Sim Thermo-Mech",
+      "tier": "tier1",
+      "tags": [
+        "co-simulation",
+        "loop"
+      ],
+      "summary": "Canonical multiphysics loop, one button"
+    },
+    {
+      "id": "cosim_external_stub",
+      "folder": "samples/08_cosim_external_stub",
+      "title": "Co-Sim File Stub",
+      "tier": "tier1",
+      "tags": [
+        "co-simulation",
+        "external",
+        "runnable"
+      ],
+      "summary": "Full loop with runnable fake partner stub"
+    },
+    {
+      "id": "parametric_sweep",
+      "folder": "samples/09_parametric_sweep",
+      "title": "Parametric Sweep",
+      "tier": "tier1",
+      "tags": [
+        "sweep",
+        "parallel"
+      ],
+      "summary": "thickness x E -> displacement, headless parallel"
+    },
+    {
+      "id": "material_sweep",
+      "folder": "samples/10_material_sweep",
+      "title": "Material Sweep",
+      "tier": "tier1",
+      "tags": [
+        "sweep",
+        "panel"
+      ],
+      "summary": "Panel-collected matrix -> sweep -> CSV+chart"
+    }
+  ]
+}

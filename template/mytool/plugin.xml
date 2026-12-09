@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- Metadata + declarative UI (delete this file for a pure-.py plugin). -->
+<welsim_plugin id="mytool" name="My Tool" version="0.1.0"
+               author="Your Name" description="What this does" api_min="1">
+  <!-- <menu text="My Tool" group="Tools" command="mytool.run"/>
+       <command id="mytool.run" handler="main.run"/> -->
+</welsim_plugin>

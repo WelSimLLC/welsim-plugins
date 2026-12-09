@@ -1,0 +1,218 @@
+{
+  "$schema": "welsim-plugin-api/v0",
+  "status": "planned-v0",
+  "note": "Hand-written against architecture plan v0.6 (D:/WelSimLLC/plans/welsim-plugin-system.md). Once plugin host P1 lands, this file is GENERATED from the live WsAutomation registry at build time and committed here; the sample suite and every doc code block are validated against it. Until then, treat this as the frozen draft contract.",
+  "python_min": "3.10",
+  "welsim_min": "v34.x with plugin host (P0+)",
+
+  "handles": {
+    "Project": {
+      "how_to_get": ["welsim.current_project()", "welsim.projects()[i]", "welsim.new_project(name)"],
+      "attrs": {"name": "str", "path": "str|null"},
+      "methods": {
+        "save(path=None)": "no dialog; empty path re-saves in place",
+        "close(save='discard'|'save')": "silent",
+        "objects(name=None, type=None)": "list[Object]",
+        "find(name)": "exactly-one-match Object, else structured error listing close names",
+        "add_object(command)": "creates via Gui command (e.g. 'Shape_Box'), returns Object",
+        "import_files(path_or_list)": "format by extension (step/brep/stl/gds)",
+        "mesh(wait=True)": "runs mesh generate; returns SolveStatus",
+        "run_solver(stage=None, wait=True)": "full solve or named stage; returns SolveStatus",
+        "solve_status(wait=False, timeout=None)": "{running, state, solved, valid, meshed}",
+        "result(name)": "Result handle for the shown/computed quantity",
+        "results()": "list of result quantity names available",
+        "report(tail=30)": "Report-dock text (mesh/solve diagnostics)",
+        "attrs(paths=[...], set=[{path,value}])": "raw property paths, like api.attrs"
+      }
+    },
+    "Object": {
+      "how_to_get": ["welsim.objects()", "project.find(name)", "welsim.selection()", "event ctx"],
+      "attrs": {"name": "str", "label": "str", "type": "str", "id": "int"},
+      "methods": {
+        "read(property)": "by VISIBLE LABEL (never numeric cell paths)",
+        "write(property, value)": "set + verify read-back; wrong label fails with W003 + candidates",
+        "menu(property, item)": "pick combo entry by label; wrong name returns {items}",
+        "children(prop=None)": "group members",
+        "show()": "tree visibility",
+        "hide()": "tree visibility",
+        "delete()": "removes from project",
+        "result(name, value)": "PLUGIN objects only: publish a scalar result row (shown under the object, exported by reports/sweeps)",
+        "field_result(name, csv_path, location='Nodal')": "PLUGIN objects only: attach a node_id,value CSV as a displayable field quantity (contour in 3D, harvestable by sweeps via targets)"
+      }
+    },
+    "Result": {
+      "how_to_get": ["project.result(name)", "ctx.result in events"],
+      "attrs": {"name": "str", "unit": "str", "values": "list[float]"},
+      "methods": {
+        "save_csv(path)": "node-id/value rows",
+        "as_table()": "SweepTable rows [[node_id, value], ...]",
+        "max()": "float",
+        "min()": "float",
+        "average()": "float",
+        "show()": "display in the 3D window"
+      }
+    },
+    "SolveStatus": {"fields": {"running": "bool", "state": "str", "solved": "bool", "valid": "bool", "meshed": "bool"}},
+    "ProcessResult": {"fields": {"rc": "int", "stdout": "str", "stderr": "str", "timed_out": "bool"}},
+    "SweepTable": {
+      "attrs": {"rows": "list[dict]", "columns": "list[str]"},
+      "methods": {
+        "save_csv(path)": "utf-8, header row",
+        "plot(x, y, hue=None)": "chart in dock; returns chart handle",
+        "filter(**equals)": "new SweepTable",
+        "to_dataframe()": "pandas.DataFrame if pandas installed, else error W010"
+      }
+    },
+    "LoopResult": {"fields": {"iterations": "int", "converged": "bool", "history": "list[dict]"}}
+  },
+
+  "functions": {
+    "current_project()": "-> Project",
+    "projects()": "-> list[Project]",
+    "new_project(name, ptype='fea'|'md')": "-> Project",
+    "open_project(path)": "-> Project",
+    "objects(name=None, type=None)": "current project shortcut -> list[Object]",
+    "selection()": "-> list[Object]",
+    "run_command(name)": "fire any Gui command (same as MCP command_run)",
+    "commands(filter=None, module=None)": "-> list[{name,module,group,text}]",
+    "run_solver(stage=None, wait=True)": "current project",
+    "result(name)": "current project shortcut -> Result",
+    "message(text, title=None, kind='info'|'warn'|'error')": "modal notice; kind=error is red",
+    "ask(text, title=None, buttons=('Yes','Cancel'))": "-> clicked button str",
+    "input_text(prompt, default='')": "-> str",
+    "settings_get(key, default=None)": "per-plugin persistent settings",
+    "settings_set(key, value)": "JSON-serializable value",
+    "plugin_dir()": "-> str: per-plugin writable data folder (create it if missing)",
+    "log(text, level='info')": "automation log; agents read it via MCP 'report'",
+    "info(text)": "log() shorthand",
+    "warn(text)": "log() shorthand",
+    "error(text)": "log() shorthand",
+    "undo_group(label)": "context manager: one undo step for everything inside",
+    "block_signals(on=True)": "suppress events during bulk edits"
+  },
+
+  "decorators": {
+    "@welsim.menu(text, group=None, toolbar=None, icon=None, shortcut=None)": {
+      "effect": "adds a menu/toolbar action calling the wrapped fn; visible to MCP as a command with module=<plugin id>",
+      "manifest_twin": "<menu>",
+      "signature": "fn() -> None"
+    },
+    "@welsim.on(event)": {
+      "effect": "subscribes to an event-bus topic",
+      "manifest_twin": "<event>",
+      "signature": "fn(ctx) -> None; ctx fields per events table below"
+    },
+    "@welsim.object(display_name, icon=None, group=None)": {
+      "effect": "declares a custom project object type; class body holds Property descriptors; optional generate(), on_changed(prop_name)",
+      "manifest_twin": "<object_type>",
+      "persistence": "namespaced nodes in .fem; inert when plugin uninstalled; never silently deleted"
+    },
+    "@welsim.sweep(params=..., targets=..., workers=1)": {
+      "effect": "turns a modify->solve->harvest function into a parallel matrix runner (same engine pool as webUI)",
+      "signature": "fn(case: dict) -> dict (values for targets)"
+    }
+  },
+
+  "property_descriptors": {
+    "NumberProperty(default, unit=None, minimum=None, maximum=None)": "spin editor; unit-tracked when unit given (e.g. 'Length', 'Temperature')",
+    "TextProperty(default='')": "line editor",
+    "IntProperty(default=0, minimum=None, maximum=None)": "integer spin",
+    "BoolProperty(default=False)": "checkbox",
+    "ChoiceProperty(options=[...], default=None)": "combo editor",
+    "FileProperty(default='', filter=None)": "path + browse button",
+    "GeometryProperty(scope='Body'|'Face'|'Edge'|'Vertex')": "geometry picker bound to real selections"
+  },
+
+  "panel": {
+    "call": "welsim.panel(title, fields=[...]) or manifest <dockpanel>; WELSIM renders the dock, no widget code exists in plugins",
+    "fields": {
+      "Button(text, on_click)": "",
+      "Text(label, value='')": "read-only label",
+      "Number(label, default=0, unit=None)": "",
+      "Choice(label, options, default=None)": "",
+      "FilePicker(label, key=None)": "",
+      "Table(label, columns)": "",
+      "Chart(label, source=None)": "source = SweepTable or Result"
+    },
+    "access": "field values are exposed to the handler function through a dict passed to callbacks; key defaults to label"
+  },
+
+  "events": {
+    "project_opened":  {"ctx": {"project": "Project"}},
+    "project_closed":  {"ctx": {"project_name": "str"}},
+    "object_added":    {"ctx": {"project": "Project", "object": "Object"}},
+    "object_removed":  {"ctx": {"project": "Project", "object_name": "str"}},
+    "property_changed":{"ctx": {"object": "Object", "property": "str", "old": "any", "new": "any"}},
+    "solve_started":   {"ctx": {"project": "Project", "stage": "str|null"}},
+    "solved":          {"ctx": {"project": "Project", "stage": "str|null", "duration_s": "float"}},
+    "solve_failed":    {"ctx": {"project": "Project", "stage": "str|null", "report_tail": "list[str]"}},
+    "result_shown":    {"ctx": {"project": "Project", "result": "Result"}},
+    "selection_changed":{"ctx": {"project": "Project", "objects": "list[Object]"}}
+  },
+
+  "coupling": {
+    "export_field(result, path, on=None)": "CSV/VTK by extension; on='Face 5' restricts to a location; returns path",
+    "export_mesh(obj_or_project, path)": "mesh of object/project to VTK/UNV/CSV",
+    "import_field(path, as_bc, on=None, name=None)": "creates/updates a boundary-condition object from CSV; returns Object",
+    "call_external(cmd, work_dir='.', timeout=None, env=None)": "cmd = exe path or [exe, arg, ...]; waits; returns ProcessResult; stdout/stderr streamed to log",
+    "loop(fn, until=None, max_iter=10, under_relax=None, show_progress=True, cancel_check=None)": "calls fn(iteration:int); stops when until(iteration) truthy; under_relax in (0,1] blends successive exported fields; progress dock with Cancel; returns LoopResult",
+    "converged(path=None, key=None, tol=1e-4)": "returns until-callback comparing the named file's values between iterations",
+    "pipe (EXPERIMENTAL, P3)": "JSON-lines over stdin/stdout of a child process for step-synced exchange; not yet in the frozen surface"
+  },
+
+  "sweep": {
+    "signature": "welsim.sweep(params: dict[str, list], targets: list[str], workers=1, save_models=False, base=None, on_case=None) -> SweepTable",
+    "param_key_formats": ["property label ('thickness') applied to welsim.selection() or base object", "dotted path 'Object Label.Property'"],
+    "execution": "each case runs on a headless off-screen engine from the same pool as the webUI (WELSIM_KEEP_ALIVE honored); GUI stays interactive; MCP/RPC port of the interactive session is never touched by workers",
+    "failure_policy": "per-case failure -> row gets error column, sweep continues",
+    "caution": "one RPC pipe per machine rule still applies to the interactive session; sweeps do not open extra pipes there"
+  },
+
+  "manifest": {
+    "file": "plugin.xml OR plugin.json in the plugin folder (loader sniffs; identical schema; decorator<->element bijection)",
+    "root": {"<welsim_plugin>": {"id": "unique, lowercase", "name": "display", "version": "x.y.z", "api_min": "int (default 1)", "author": "str", "description": "str"}},
+    "elements": {
+      "<menu text group toolbar icon shortcut command>": "twin of @menu; command names a declared <command>",
+      "<command id handler>": "handler = python 'module.func' or builtin verb name",
+      "<dockpanel title><field kind label key default options unit filter source/></dockpanel>": "form panel, twin of welsim.panel",
+      "<object_type name icon group><property name kind default unit options minimum maximum filter/></object_type>": "declarative custom object; code hooks optional",
+      "<event topic handler>": "twin of @on",
+      "<solver_adapter name executable deck_template result_format><mapping result quantity column/></solver_adapter>": "template-only external solver, zero code; deck_template uses {tokens} filled from object properties; mapping maps columns to WELSIM quantities",
+      "<import_filter extension handler>": "adds File>Import entries",
+      "<activate on='startup'|'first_use'>": "lazy code loading switch (default first_use)"
+    },
+    "unknown_keys": "warn (W006), never fail",
+    "example_json_equivalence": "{'welsim_plugin': {'menus': [{'text': ...}]}} mirrors the XML tree exactly"
+  },
+
+  "validate": {
+    "cli": "welsim plugin validate <path> [--json]",
+    "offline": true,
+    "checks": ["manifest schema (xml|json)", "python AST parses", "every welsim.* name exists in api.json", "event topics exist", "property kinds/units exist", "duplicate menu ids", "api_min vs features used"],
+    "output": "one JSON line per problem with the error envelope; exit 0 = clean"
+  },
+
+  "errors": {
+    "envelope": {"code": "str", "message": "str", "file": "str", "line": "int", "did_you_mean": ["str"], "docs": "anchor into PLUGIN-AUTHORING.md"},
+    "codes": {
+      "W001": "plugin load failed (auto-disabled after 3 repeats)",
+      "W002": "unknown function welsim.X — did_you_mean filled from api.json",
+      "W003": "unknown property label — candidates from the live object",
+      "W004": "unknown event topic",
+      "W005": "manifest invalid (with element path)",
+      "W006": "unknown manifest key (warning only)",
+      "W007": "solver adapter executable not found",
+      "W008": "external command timed out",
+      "W009": "sweep case failed (continues; row error set)",
+      "W010": "optional dependency missing (e.g. pandas)",
+      "W011": "plugin API too old for feature used (see api_min)"
+    },
+    "delivery": "Plugin Issues panel (human) AND automation log JSON lines (agents via MCP report)"
+  },
+
+  "registry_visibility": {
+    "commands": "plugin menu actions appear in list_commands / MCP command_list with module=<plugin id>; invocable via runCommand / MCP command_run",
+    "object_types": "plugin object types appear in api.types as '<plugin id>::<TypeName>'",
+    "guarantee": "plugins are DATA through the four frozen JSONL verbs; no new verbs; MCP clients never need an update to see or run plugins"
+  }
+}

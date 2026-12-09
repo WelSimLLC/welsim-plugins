@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- Tier 0: zero Python for the UI. Handlers live in main.py next door.
+     This plugin also works with NO main.py if every command is a built-in. -->
+<welsim_plugin id="lab_tools" name="Lab Tools" version="1.0.0"
+               author="Your Lab" api_min="1">
+
+  <!-- menu bound straight to a built-in command: no handler at all -->
+  <menu text="Fit All Views" group="Tools" command="Std_ViewFitAll"/>
+
+  <!-- menu + dock panel bound to a handler in main.py -->
+  <menu text="Export All Plots" group="Tools" command="lab.export_plots"/>
+  <dockpanel title="Lab Tools">
+    <field kind="file_picker" label="Output folder" key="out_dir"/>
+    <field kind="choice" label="Format" options="png,pdf,svg" key="fmt"/>
+    <field kind="button" label="Export all plots" command="lab.export_plots"/>
+  </dockpanel>
+
+  <!-- custom object fully declarative: editors + persistence, no code -->
+  <object_type name="Test Specimen" group="Custom">
+    <property name="Specimen" kind="geometry" scope="Body"/>
+    <property name="Load (N)" kind="number" default="100" unit="Force" minimum="0"/>
+    <property name="Cycles"   kind="int" default="1000"/>
+    <property name="Mode"     kind="choice" options="displacement,force"/>
+  </object_type>
+
+  <event topic="solved" handler="main.on_solved"/>
+</welsim_plugin>

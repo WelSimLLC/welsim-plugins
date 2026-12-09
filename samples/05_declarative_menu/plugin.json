@@ -1,0 +1,20 @@
+{ "welsim_plugin": {
+  "id": "lab_tools_json_twin", "name": "Lab Tools (JSON twin)", "version": "1.0.0",
+  "author": "Your Lab", "api_min": 1,
+  "menus": [
+    { "text": "Fit All Views", "group": "Tools", "command": "Std_ViewFitAll" },
+    { "text": "Export All Plots", "group": "Tools", "command": "lab.export_plots" }
+  ],
+  "dockpanels": [ { "title": "Lab Tools", "fields": [
+    { "kind": "file_picker", "label": "Output folder", "key": "out_dir" },
+    { "kind": "choice", "label": "Format", "options": ["png", "pdf", "svg"], "key": "fmt" },
+    { "kind": "button", "label": "Export all plots", "command": "lab.export_plots" }
+  ] } ],
+  "object_types": [ { "name": "Test Specimen", "group": "Custom", "properties": [
+    { "name": "Specimen", "kind": "geometry", "scope": "Body" },
+    { "name": "Load (N)", "kind": "number", "default": 100, "unit": "Force", "minimum": 0 },
+    { "name": "Cycles", "kind": "int", "default": 1000 },
+    { "name": "Mode", "kind": "choice", "options": ["displacement", "force"] }
+  ] } ],
+  "events": [ { "topic": "solved", "handler": "main.on_solved" } ]
+} }
