@@ -2,9 +2,29 @@
 
 Goal: by the end you have a menu command, an automatic CSV export on every solve, and the habit of validating. Total time: ~20 minutes. Only prerequisite: basic Python (functions, indentation, f-strings).
 
+> **What runs today (P0).** The current WELSIM plugin host executes: single-file
+> `<name>.py` or folder plugins (`plugin.json` + `main.py`), the decorators
+> `@welsim.menu(text)` and `@welsim.on("startup")`, and `ctx.call(method, args)` —
+> one round-trip into the live GUI per call (every method in the
+> [API reference](reference.md) section 2 table). Handlers take a `ctx` argument.
+> The rest of this walkthrough (`welsim.current_project()`, `welsim.message`,
+> `welsim plugin validate`) is the frozen P1 contract and not live yet.
+> The smallest plugin that works **right now** — save as `hello.py` in the folder
+> below, it appears under **Plugins** and its `print()` output is readable via
+> the `plugin_status` verb's `log_tail`:
+>
+> ```python
+> from welsim import menu
+>
+> @menu("My First Command")
+> def hello(ctx):
+>     info = ctx.call("describe_api", {})
+>     print("WELSIM answered with", info.get("method_count"), "methods")
+> ```
+
 ## 0 · Find your plugin folder
 
-**Help → Plugin Folder** opens the plugins folder — Windows: `%APPDATA%\WELSIM\plugins\` in Explorer; Linux: `~/.config/WELSIM/plugins/` in your file manager. Everything below happens in there. (Prefer the CLI? `cd %APPDATA%\WELSIM\plugins` on Windows, `cd ~/.config/WELSIM/plugins` on Linux.)
+**Plugins → Plugin Folder** opens the plugins folder — Windows: `%APPDATA%\WELSIM\plugins\` in Explorer; Linux: `~/.config/WELSIM/plugins/` in your file manager. Everything below happens in there. (Prefer the CLI? `cd %APPDATA%\WELSIM\plugins` on Windows, `cd ~/.config/WELSIM/plugins` on Linux.)
 
 ## 1 · One file, one command
 

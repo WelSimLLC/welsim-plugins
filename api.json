@@ -2,6 +2,26 @@
   "$schema": "welsim-plugin-api/v0",
   "status": "planned-v0",
   "note": "Hand-written against architecture plan v0.6 (D:/WelSimLLC/plans/welsim-plugin-system.md). Once plugin host P1 lands, this file is GENERATED from the live WsAutomation registry at build time and committed here; the sample suite and every doc code block are validated against it. Until then, treat this as the frozen draft contract.",
+  "p0_shipped": {
+    "note": "What the current WELSIM v34 plugin host ACTUALLY executes today (verified live by test 04_GUI/04054 on Windows; Linux ports the same code paths: all Win32 calls are Q_OS_WIN-guarded, python resolves via python -> python3 -> PATH). Code written to this block runs now; code written to the draft sections below targets P1+.",
+    "layout": [
+      "single file: <user root>/<name>.py  (id = file base name)",
+      "folder: <user root>/<id>/plugin.json | manifest.json + entry (manifest 'entry', else main.py, else <id>.py)",
+      "built-in root <install>/plugins is scanned too; same-id user plugin overrides it; manifest-less folders (Qt platform plugins) are ignored"
+    ],
+    "roots": "user root = Windows %APPDATA%/WELSIM/plugins (Roaming env var pinned), Linux $XDG_CONFIG_HOME or ~/.config/WELSIM/plugins; WELSIM_PLUGIN_DIR overrides the user root; python overridable via WELSIM_PYTHON",
+    "decorators": {
+      "@welsim.menu(text, group=None)": "handler signature def h(ctx); group accepted, ignored in P0",
+      "@welsim.on(topic)": "only 'startup' fires today (reload/start of newly-seen plugins)"
+    },
+    "ctx": "ctx.id, ctx.args, ctx.call(method, args=None, target=None) -> one api.call round-trip into the live GUI (any method from API.md section 2); raises WelsimCallError",
+    "host_verbs": {
+      "plugin_status": "{} -> {plugins:[{id,name,version,root,entry,enabled,error,menu_text,menu_handler,menu_command,events,status,last_error,log_tail}],count,safe_mode,python,runner,roots:{user,builtin}}",
+      "plugin_reload": "{} -> {count,new_ids[],issues[]}; startup handlers of new_ids run; issues lists every load failure incl. broken manifests",
+      "plugin_run": "{id,args?:{}} -> {started,id}; async, poll plugin_status (status running -> ok|error)"
+    },
+    "not_yet": "welsim.* handle functions, panels, object_type/solver_adapter manifest elements, the welsim CLI (validate/dev), events beyond startup, the full errors[] envelope"
+  },
   "python_min": "3.10",
   "welsim_min": "v34.x with plugin host (P0+)",
 
@@ -170,7 +190,7 @@
 
   "plugin_roots": {
     "builtin": "<install>/plugins/ — read-only, shipped with WELSIM; first-party adapters (openEMS after P2 dogfood); scanner ignores manifest-less dirs (Linux install keeps Qt platform plugins under the same path)",
-    "user": "Windows %APPDATA%/WELSIM/plugins/ | Linux ~/.config/WELSIM/plugins/ (QStandardPaths GenericConfigLocation + WELSIM) — writable; user/community installs; shared across WELSIM versions",
+    "user": "Windows %APPDATA%/WELSIM/plugins/ | Linux ~/.config/WELSIM/plugins/ (Windows pins the Roaming %APPDATA% env var so the folder never drifts with Qt upgrades; Linux honors $XDG_CONFIG_HOME, default ~/.config) — writable; user/community installs; shared across WELSIM versions; WELSIM_PLUGIN_DIR overrides it",
     "scan_order": "both roots scanned at startup; a user plugin with the same id OVERRIDES the built-in (fork-first-party locally is supported)"
   },
   "manifest": {
